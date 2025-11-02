@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zaveriya - By Shaifin</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Custom font for a clean look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Changed background to a softer off-white */
+            background-color: #f9fafb; /* Stone-50 */
+        }
+        .container-card {
+            max-width: 600px;
+            box-shadow: 0 4px 10px -1px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+        }
+        /* UPDATED: Romantic Accent Color (Soft Pink/Rose) */
+        .romantic-accent {
+            background-color: #ffe4e6; /* Rose-100 */
+            color: #831843; /* Rose-900 Text */
+        }
+
+        /* --- View Entry Animation --- */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-in {
+            animation: fadeInSlideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* --- Heart Animation Styles (Using SVG) --- */
+        .heart-container {
+            position: fixed; 
+            width: 2.5rem; 
+            height: 2.5rem;
+            pointer-events: none;
+            animation: floatUp 1.6s ease-out forwards;
+            z-index: 1000;
+            transform: translate(-50%, -50%) scale(0); 
+        }
+        .heart-svg {
+            width: 100%;
+            height: 100%;
+            /* Changed shadow to match the rose/red theme */
+            filter: drop-shadow(0 0 5px rgba(234, 88, 12, 0.5)); 
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            15% {
+                transform: translate(-50%, -50%) scale(1.1); 
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -150px) scale(0.6); 
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4">
+    
+    <!-- Header - UPDATED GRADIENT -->
+    <header id="app-header" class="w-full max-w-2xl bg-gradient-to-r from-red-400 to-pink-500 backdrop-blur-sm sticky top-0 z-10 p-4 mb-6 rounded-xl text-center shadow-lg hidden">
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-wider text-white">
+            <span class="opacity-90">A Special Page, Just for Zaveriya</span>
+        </h1>
+        <p class="text-sm text-pink-100 mt-1 italic">
+            Designed with love by Shaifin
+        </p>
+    </header>
+
+    <main class="w-full max-w-2xl flex-grow mb-12 flex justify-center items-center">
+
+        <!-- === VIEW 1: LOGIN/UNLOCK PAGE === -->
+        <div id="login-view" class="container-card bg-white p-6 md:p-10 rounded-2xl w-full max-w-md shadow-2xl transition-all duration-500">
+            <!-- Text color updated to a warm red/rose -->
+            <h2 class="text-3xl font-extrabold text-red-700 mb-4 text-center">Hello, Zaveriya</h2>
+            <p class="text-gray-600 mb-6 text-center">Please enter the special 4-digit password to unlock your page.</p>
+
+            <!-- Password box centered -->
+            <div class="mb-4 flex justify-center" id="password-input-container">
+                <!-- Border color updated -->
+                <input type="text" id="password-input" oninput="handleInput(event)"
+                       placeholder="Code"
+                       class="w-40 p-3 border-2 border-pink-200 rounded-xl focus:border-red-500 focus:ring-red-500 text-center text-lg tracking-widest font-mono"
+                       maxlength="4" pattern="[0-9]{4}" 
+                       inputmode="numeric">
+            </div>
+
+            <p id="login-message" class="mt-3 text-sm font-medium text-gray-500 text-center">
+                Hint: Your birthdate is password.
+            </p>
+
+            <!-- Button color updated -->
+            <button onclick="handleLogin()"
+                    class="w-full bg-red-500 text-white py-3 rounded-xl text-lg font-semibold hover:bg-red-600 transition-colors shadow-md mt-6">
+                Unlock Page
+            </button>
+        </div>
+
+        <!-- === VIEW 2: WELCOME PAGE - UPDATED ACCENT CLASS === -->
+        <div id="welcome-view" class="container-card romantic-accent p-6 md:p-10 rounded-2xl w-full shadow-2xl hidden text-center">
+            
+            <h2 class="text-4xl font-black text-red-900 mb-3">Welcome Zaveriyaa!</h2>
+            <p class="text-lg text-red-700 font-medium mb-8">
+                This page was designed for you by <span class="font-extrabold">Shaifin</span>.
+            </p>
+
+            <div class="bg-white p-6 rounded-xl shadow-inner text-gray-700 text-left">
+                <h3 class="text-2xl font-bold text-red-800 mb-3">A Personal Note</h3>
+                <p class="mb-4 leading-relaxed">
+                    This space has been created just for you. Every detail is a reflection of a moment, a thought, or a hope. Thank you for being here and taking the time to see this.
+                </p>
+                <p class="leading-relaxed font-semibold text-red-600">
+                    A special welcome, Zaveriyaa, from Shaifin.
+                </p>
+            </div>
+
+            <!-- Button color updated -->
+            <button onclick="navigate('situation')"
+                    class="mt-8 bg-red-600 text-white py-3 px-8 rounded-full text-xl font-bold hover:bg-red-700 transition-transform transform hover:scale-105 shadow-xl">
+                Continue the Story
+            </button>
+        </div>
+
+        <!-- === VIEW 3: SORRY/SITUATION PAGE - UPDATED ACCENT CLASS === -->
+        <div id="situation-view" class="container-card romantic-accent p-6 md:p-10 rounded-2xl w-full shadow-2xl hidden">
+            
+            <h2 class="text-4xl font-extrabold text-center text-red-900 mb-6">
+                Reflecting on Our Journey
+            </h2>
+
+            <!-- Main Situation Message -->
+            <div class="relative bg-white p-6 rounded-xl shadow-lg mb-8 border-t-4 border-red-500">
+                <p class="text-xl italic text-gray-800 text-center font-medium leading-relaxed">
+                    "Reflecting on our incredible journey, I realize that even the best paths sometimes change direction. I want you to know how much I cherish every single memory we made. What matters now is the respect and love we carry forward."
+                </p>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-pink-200 to-transparent"></div>
+            </div>
+            
+            <!-- 4-5 YEAR SECTION - Updated border and background -->
+            <div class="text-center mb-10 p-4 border-2 border-red-400 rounded-xl bg-red-50">
+                <h3 class="text-2xl font-bold text-red-800 mb-4">An Amazing Chapter: 4-5 Years of Us</h3>
+                <p class="text-gray-700 mb-6 italic">
+                    Every moment, every laugh, and every challenge we shared over these years is deeply imprinted. It’s a period of growth and happiness that I will always hold dear. Thank you for this beautiful time.
+                </p>
+            </div>
+
+            <!-- Quotes Section (Updated Poets and Theme) -->
+            <div class="space-y-4">
+                <h4 class="text-xl font-bold text-red-800 border-b border-red-400 pb-2 mb-4">
+                    Poetic Reflections
+                </h4>
+                
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <p class="italic text-gray-700">"Waqt ki qaid mein hain hum, bebas hain, halaat se majboor. Warna dil toh aaj bhi tumhare paas hai."</p>
+                    <p class="text-right text-sm font-semibold text-red-500">- Shaifin (Reflection)</p>
+                </div>
+
+                <!-- NEW SHAYARI -->
+                <div class="bg-white p-4 rounded-lg shadow-inner border-l-4 border-red-400">
+                    <p class="italic text-gray-700">"Yeh mujhe chain kyun nahi padta, ek hi shakhs tha jahaan mein kya?"</p>
+                    <p class="text-right text-sm font-semibold text-red-500">- Jaun Elia (The new one)</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <p class="italic text-gray-700">"Huye hain paanv hi pehle patthar, safar to aage abhi baaki hai. Jo ruka hai wo mar gaya Ghalib, jo chala hai wo aadmi Ghalib."</p>
+                    <p class="text-right text-sm font-semibold text-red-500">- Mirza Ghalib</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <p class="italic text-gray-700">"Suna hai log usay aankh bhar ke dekhte hain, to is ke shahar mein kuch din thehar ke dekhte hain."</p>
+                    <p class="text-right text-sm font-semibold text-red-500">- Ahmad Faraz</p>
+                </div>
+            </div>
+
+            <!-- Button color updated -->
+            <button onclick="navigate('message')"
+                    class="mt-8 w-full bg-red-600 text-white py-3 rounded-xl text-lg font-bold hover:bg-red-700 transition-transform transform hover:scale-105 shadow-xl">
+                Continue to Final Message
+            </button>
+        </div>
+
+        <!-- === VIEW 4: MESSAGE AND CONTACT PAGE - UPDATED ACCENT CLASS === -->
+        <div id="message-view" class="container-card romantic-accent p-6 md:p-10 rounded-2xl w-full shadow-2xl hidden">
+            
+            <h2 class="text-4xl font-extrabold text-center text-red-900 mb-6">A Final Word</h2>
+
+            <!-- BLESSINGS SECTION - Updated colors -->
+            <div class="mb-10 p-5 bg-yellow-100 rounded-xl shadow-inner border-l-4 border-yellow-500">
+                <h3 class="text-2xl font-bold text-yellow-800 mb-3 text-center">Blessings for the Future</h3>
+                <p class="text-gray-700 text-center italic">
+                    May your future be filled with peace, happiness, and success. I hope you achieve everything you set out for. Stay blessed.
+                </p>
+            </div>
+
+            <!-- CONTACT SECTION - Updated colors -->
+            <div class="mb-10 p-5 bg-red-50 rounded-xl shadow-lg border-t-2 border-red-300">
+                <h3 class="text-2xl font-bold text-red-800 mb-4 text-center">Whenever You Need, Just Contact Me</h3>
+                <p class="text-gray-700 text-center mb-6">
+                    Even if paths diverge, a connection remains. Feel free to reach out via these channels.
+                </p>
+                <!-- Icons and Links -->
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    
+                    <!-- Instagram (Color remains pink) -->
+                    <a href="https://www.instagram.com/shaifinn?igsh=dHlicW9ibTI1em9p" target="_blank" 
+                       class="flex flex-col items-center p-3 bg-white text-gray-800 rounded-lg shadow-md hover:bg-pink-100 transition-colors">
+                        <svg class="w-8 h-8 text-pink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span class="text-xs font-bold mt-1">Instagram</span>
+                    </a>
+
+                    <!-- Snapchat (Color remains yellow) -->
+                    <a href="https://www.snapchat.com/add/sefinn_07?share_id=b_rWLZntGDs&locale=en-GB" target="_blank" 
+                       class="flex flex-col items-center p-3 bg-white text-gray-800 rounded-lg shadow-md hover:bg-yellow-100 transition-colors">
+                        <svg class="w-8 h-8 text-yellow-500" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12C24 5.373 18.627 0 12 0zm-2.146 16.484a.69.69 0 0 1-.69-.69l.39-1.948a2.536 2.536 0 0 1-1.07-2.327l.183-1.096a.69.69 0 0 1 .672-.577h3.356a.69.69 0 0 1 .672.577l.183 1.096a2.536 2.536 0 0 1-1.07 2.327l.39 1.948a.69.69 0 0 1-.69.69l-1.07-.384a.69.69 0 0 1-.69 0l-1.07.384zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                        </svg>
+                        <span class="text-xs font-bold mt-1">Snapchat</span>
+                    </a>
+
+                    <!-- WhatsApp (Color remains green) -->
+                    <a href="https://wa.me/918734884700" target="_blank" 
+                       class="flex flex-col items-center p-3 bg-white text-gray-800 rounded-lg shadow-md hover:bg-green-100 transition-colors">
+                        <svg class="w-8 h-8 text-green-600" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                            <path d="M12.003 0c-6.627 0-12 5.373-12 12s5.373 12 12 12c6.628 0 12-5.373 12-12s-5.372-12-12-12zm4.721 16.969c-.482.482-1.041.723-1.678.723-.637 0-1.275-.241-1.912-.723l-3.32-2.308c-.785-.542-1.258-1.268-1.42-2.178-.162-.91.078-1.748.723-2.513.482-.482 1.041-.723 1.678-.723s1.275.241 1.912.723l.162.115.029-.011c.214-.148.455-.262.723-.339.268-.078.552-.095.852-.051.3.045.589.15.867.315.278.165.517.39.718.665.34.469.51.921.51 1.356s-.17.887-.51 1.356c-.201.275-.44.5-.718.665-.278.165-.567.27-.867.315-.3.045-.584.029-.852-.051l-.029-.011-.162.115c-.482.482-1.041.723-1.678.723s-1.196-.241-1.678-.723c-.22-.22-.387-.457-.492-.718-.105-.262-.164-.537-.179-.824-.015-.287.03-.574.135-.852.105-.278.261-.537.472-.774.21-.237.471-.442.784-.616.313-.174.67-.321 1.07-.442.4-.121.84-.207 1.32-.257.481-.05 1.05-.034 1.706.051.656.086 1.314.305 1.97.656.657.35 1.255.852 1.794 1.507.54.656.84 1.356.903 2.102.064.745-.045 1.488-.33 2.228-.286.74-.754 1.393-1.408 1.956z"/>
+                        </svg>
+                        <span class="text-xs font-bold mt-1">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-red-800 mb-4 text-center">Your Last Message</h3>
+            
+            <!-- Message Form -->
+            <form id="rsvp-form" onsubmit="handleSubmitMessage(event)">
+                <label for="zaveriya-message" class="block text-lg font-semibold text-red-800 mb-2">
+                    Your Message to Shaifin:
+                </label>
+                <!-- Border color updated -->
+                <textarea id="zaveriya-message" name="message" rows="6"
+                          placeholder="Type your heartfelt reply here..."
+                          class="w-full p-4 border-2 border-pink-200 rounded-xl focus:border-red-500 focus:ring-red-500 text-gray-700 mb-4" required></textarea>
+
+                <p id="submit-status" class="hidden text-center text-sm font-medium mb-4"></p>
+
+                <!-- Button color updated -->
+                <button id="submit-message-btn" type="submit"
+                        class="w-full bg-green-600 text-white py-3 rounded-xl text-lg font-bold hover:bg-green-700 transition-colors shadow-xl">
+                    Submit Message
+                </button>
+            </form>
+            
+            <p id="final-thank-you" class="mt-8 text-xl font-bold text-center text-red-800">
+                Thank you. Love you forever and hope you understand my situation.
+            </p>
+            <p class="mt-4 text-sm text-gray-700 text-center">
+                (Your message will be sent to Shaifin.)
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer - Border color updated -->
+    <footer class="w-full max-w-2xl text-center mt-auto p-4 text-sm text-gray-600 border-t border-pink-100">
+        Copyright &copy; 2025 reserved by <span class="font-bold text-red-700">Shaifin</span>
+    </footer>
+
+    <!-- All JavaScript Logic -->
+    <script>
+        // Global State for App Control
+        let currentPage = 'login';
+        // Password is now an integer for robust comparison
+        const CORRECT_PASSWORD = 3007; 
+        const FORMSPREE_URL = 'https://formspree.io/f/xkgpkraw'; // Your Formspree URL
+
+        // --- Core Navigation and Animation Logic ---
+        function navigate(page) {
+            currentPage = page;
+            updateView();
+        }
+
+        function updateView() {
+            const views = ['login-view', 'welcome-view', 'situation-view', 'message-view'];
+            
+            // Adjust the main container display based on the page for optimal centering
+            const mainContainer = document.querySelector('main');
+            if (currentPage === 'login') {
+                mainContainer.classList.add('justify-center', 'items-center');
+            } else {
+                mainContainer.classList.remove('justify-center', 'items-center');
+            }
+
+
+            views.forEach(viewId => {
+                const view = document.getElementById(viewId);
+                if (view) {
+                    view.classList.add('hidden');
+                    view.classList.remove('animate-in');
+                }
+            });
+            
+            const currentView = document.getElementById(currentPage + '-view');
+            if (currentView) {
+                currentView.classList.remove('hidden');
+                setTimeout(() => {
+                    currentView.classList.add('animate-in'); 
+                }, 10);
+                
+                window.scrollTo(0, 0); 
+                
+                if (currentPage !== 'login') {
+                    document.getElementById('app-header').classList.remove('hidden');
+                }
+            }
+        }
+
+        // --- Page 1: Login Logic ---
+        window.handleLogin = function() {
+            const input = document.getElementById('password-input');
+            const inputString = input.value.trim();
+            // Critical Fix: Parse the input string into a number for strict numeric comparison
+            const passwordNumber = parseInt(inputString, 10);
+            
+            const messageBox = document.getElementById('login-message');
+
+            if (passwordNumber === CORRECT_PASSWORD) {
+                messageBox.textContent = 'Success! Welcome Zaveriyaa.'; 
+                messageBox.classList.remove('text-red-600');
+                messageBox.classList.add('text-green-600');
+                setTimeout(() => navigate('welcome'), 800);
+            } else {
+                messageBox.textContent = 'Incorrect password. The password is related your birthday.';
+                messageBox.classList.remove('text-green-600');
+                messageBox.classList.add('text-red-600');
+                input.value = ''; 
+            }
+        };
+
+        window.handleInput = function(event) {
+            // Filter non-digit characters on input to ensure a clean number
+            event.target.value = event.target.value.replace(/[^0-9]/g, '');
+            if (event.target.value.length > 4) {
+                event.target.value = event.target.value.slice(0, 4);
+            }
+        };
+        // --- Page 4: Message Submission Logic (Formspree Fetch) ---
+        window.handleSubmitMessage = async function(event) {
+            event.preventDefault(); 
+
+            const form = event.target;
+            const messageInput = document.getElementById('zaveriya-message');
+            const message = messageInput.value.trim();
+            const submitButton = document.getElementById('submit-message-btn');
+            const statusMessage = document.getElementById('submit-status');
+
+            if (!message) {
+                statusMessage.textContent = 'Please type your message before submitting.';
+                statusMessage.classList.remove('hidden', 'text-green-600');
+                statusMessage.classList.add('text-red-600');
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending Message...';
+            statusMessage.classList.remove('hidden', 'text-red-600', 'text-green-600');
+            statusMessage.textContent = 'Sending Message...'; 
+            
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    statusMessage.textContent = 'Success! Your message was sent to Shaifin.'; 
+                    statusMessage.classList.remove('text-red-600');
+                    statusMessage.classList.add('text-green-600');
+                    form.classList.add('hidden'); 
+                } else {
+                    const data = await response.json();
+                    if (Object.hasOwn(data, 'errors')) {
+                        statusMessage.textContent = 'Submission failed: ' + data["errors"].map(e => e.message).join(", ");
+                    } else {
+                        statusMessage.textContent = 'Submission failed due to an unknown error.';
+                    }
+                    statusMessage.classList.remove('text-green-600');
+                    statusMessage.classList.add('text-red-600');
+                }
+
+            } catch (error) {
+                console.error("Error submitting message:", error);
+                statusMessage.textContent = 'Network error. Please try again later.';
+                statusMessage.classList.remove('text-green-600');
+                statusMessage.classList.add('text-red-600');
+            } finally {
+                if (!document.getElementById('rsvp-form').classList.contains('hidden')) {
+                     submitButton.disabled = false;
+                     submitButton.textContent = 'Submit Message'; 
+                }
+            }
+        };
+
+        // --- Heart Animation Feature ---
+        function createHeart(x, y) {
+             const heartSvg = `
+                <svg class="heart-svg" viewBox="0 0 24 24" fill="#ef4444" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            `;
+            const heart = document.createElement('div');
+            heart.innerHTML = heartSvg;
+            heart.classList.add('heart-container');
+
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1600);
+        }
+
+        document.addEventListener('click', function(event) {
+            if (event.target.tagName !== 'BUTTON' && event.target.tagName !== 'INPUT' && event.target.tagName !== 'TEXTAREA' && !event.target.closest('a')) {
+                createHeart(event.clientX, event.clientY);
+            }
+        });
+
+        document.addEventListener('touchstart', function(event) {
+            if (event.target.tagName !== 'BUTTON' && event.target.tagName !== 'INPUT' && event.target.tagName !== 'TEXTAREA' && !event.target.closest('a')) {
+                for (let i = 0; i < event.touches.length; i++) {
+                    createHeart(event.touches[i].clientX, event.touches[i].clientY);
+                }
+            }
+        });
+
+        // Initialize App View
+        window.onload = function() {
+            updateView();
+        };
+
+        window.navigate = navigate;
+    </script>
+</body>
+</html>
